@@ -1,5 +1,3 @@
-from models.user import db
-from app import app
+from flask_sqlalchemy import SQLAlchemy
 
-with app.app_context():
-    db.create_all() 
+db = SQLAlchemy()

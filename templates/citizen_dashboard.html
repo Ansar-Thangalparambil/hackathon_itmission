@@ -1,0 +1,30 @@
+<div class="dashboard-box">
+  <h2>Citizen Dashboard</h2>
+  <p>Submit new service requests and track their status.</p>
+
+  <!-- Create Request Form -->
+  <form method="POST" action="{{ url_for('request.create') }}">
+    <div class="mb-3">
+      <label for="title" class="form-label">Request Title</label>
+      <input type="text" class="form-control" name="title" required>
+    </div>
+    <div class="mb-3">
+      <label for="description" class="form-label">Description</label>
+      <textarea class="form-control" name="description" rows="3" required></textarea>
+    </div>
+    <button type="submit" class="btn btn-primary">Submit Request</button>
+  </form>
+
+  <!-- View Own Requests -->
+  <hr>
+  <h4>Your Requests</h4>
+  <ul class="list-group">
+    {% for req in requests %}
+      <li class="list-group-item bg-dark text-light">
+        <strong>{{ req.title }}</strong> — {{ req.status }}
+      </li>
+    {% else %}
+      <li class="list-group-item bg-dark text-light">No requests found.</li>
+    {% endfor %}
+  </ul>
+</div>

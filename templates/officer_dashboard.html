@@ -1,0 +1,36 @@
+<div class="dashboard-box">
+  <h2>Officer Dashboard</h2>
+  <p>Review and manage incoming service requests.</p>
+
+  <table class="table table-dark table-striped">
+    <thead>
+      <tr>
+        <th>Citizen</th>
+        <th>Title</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for req in requests %}
+      <tr>
+        <td>{{ req.user.username }}</td>
+        <td>{{ req.title }}</td>
+        <td>{{ req.status }}</td>
+        <td>
+          {% if req.status == 'Pending' %}
+            <form method="POST" action="{{ url_for('request.approve', id=req.id) }}" style="display:inline;">
+              <button class="btn btn-success btn-sm">Approve</button>
+            </form>
+            <form method="POST" action="{{ url_for('request.reject', id=req.id) }}" style="display:inline;">
+              <button class="btn btn-danger btn-sm">Reject</button>
+            </form>
+          {% else %}
+            <span class="text-muted">Handled</span>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
